@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="cheepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd76a"/>
+      <stop offset="100%" stop-color="#ff8a3d"/>
+    </linearGradient>
+  </defs>
+  <!-- Body: a chick silhouette forming a "C" negative space -->
+  <path d="M50 12
+           C27 12 10 29 10 51
+           C10 73 27 90 50 90
+           C61 90 71 85.5 78 78
+           L64 70
+           C59 74.5 55 76 50 76
+           C35.5 76 24 64.5 24 51
+           C24 37.5 35.5 26 50 26
+           C55 26 59.5 27.6 64 32
+           L78 24
+           C71 16.5 61 12 50 12 Z"
+        fill="url(#cheepGrad)"/>
+  <!-- Eye -->
+  <circle cx="58" cy="46" r="4.5" fill="#171a21"/>
+  <!-- Beak -->
+  <path d="M76 50 L90 44 L90 58 Z" fill="#171a21"/>
+</svg>

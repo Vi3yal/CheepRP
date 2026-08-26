@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';">
+<title>CheepRP Launcher</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="titlebar">
+    <div class="titlebar-brand">
+      <img src="assets/logo.svg" alt="" class="titlebar-logo">
+      <span>CheepRP <span class="titlebar-launcher">Launcher</span></span>
+    </div>
+    <div class="titlebar-controls">
+      <button id="btn-min" class="titlebar-btn" aria-label="Свернуть">&#8211;</button>
+      <button id="btn-close" class="titlebar-btn titlebar-btn--close" aria-label="Закрыть">&#10005;</button>
+    </div>
+  </div>
+
+  <!-- LOGIN SCREEN -->
+  <section id="screen-login" class="screen screen--login">
+    <div class="login-card">
+      <img src="assets/logo.svg" alt="CheepRP" class="login-logo">
+      <h1>CheepRP</h1>
+      <p class="tagline">Дёшево не значит плохо.</p>
+
+      <form id="login-form" class="login-form">
+        <label for="username">Никнейм</label>
+        <input id="username" name="username" type="text" placeholder="Как к вам обращаться?" autocomplete="off" required minlength="3">
+        <button type="submit" class="btn btn--primary" id="login-submit">Войти</button>
+        <button type="button" class="btn btn--ghost" id="login-guest">Продолжить как гость</button>
+        <p class="login-error" id="login-error" hidden></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN SCREEN -->
+  <section id="screen-main" class="screen screen--main" hidden>
+
+    <nav class="sidebar">
+      <div class="sidebar-top">
+        <img src="assets/logo.svg" alt="" class="sidebar-logo">
+      </div>
+      <button class="sidebar-item is-active" data-tab="news" title="Новости">
+        <span class="sidebar-icon">📰</span>
+      </button>
+      <button class="sidebar-item" data-tab="server" title="Сервер">
+        <span class="sidebar-icon">🖥️</span>
+      </button>
+      <button class="sidebar-item" data-tab="settings" title="Настройки">
+        <span class="sidebar-icon">⚙️</span>
+      </button>
+      <div class="sidebar-bottom">
+        <button class="sidebar-item" id="btn-discord" title="Discord">
+          <span class="sidebar-icon">💬</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="content">
+
+      <header class="content-header">
+        <div class="user-chip">
+          <span class="user-avatar" id="user-avatar">?</span>
+          <span class="user-name" id="user-name">Гость</span>
+        </div>
+        <div class="status-chip" id="status-chip">
+          <span class="status-dot" id="status-dot"></span>
+          <span id="status-text">Проверка сервера…</span>
+        </div>
+      </header>
+
+      <!-- NEWS TAB -->
+      <div class="tab-panel is-active" id="tab-news">
+        <h2 class="panel-title">Новости проекта</h2>
+        <div class="news-list" id="news-list">
+          <p class="news-empty">Загрузка новостей…</p>
+        </div>
+      </div>
+
+      <!-- SERVER TAB -->
+      <div class="tab-panel" id="tab-server">
+        <h2 class="panel-title">Информация о сервере</h2>
+        <div class="server-grid" id="server-grid">
+          <div class="server-stat">
+            <span class="server-stat-label">Статус</span>
+            <span class="server-stat-value" id="stat-status">—</span>
+          </div>
+          <div class="server-stat">
+            <span class="server-stat-label">Игроков онлайн</span>
+            <span class="server-stat-value" id="stat-players">—</span>
+          </div>
+          <div class="server-stat">
+            <span class="server-stat-label">Очередь</span>
+            <span class="server-stat-value" id="stat-queue">—</span>
+          </div>
+          <div class="server-stat">
+            <span class="server-stat-label">Пинг</span>
+            <span class="server-stat-value" id="stat-ping">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div class="tab-panel" id="tab-settings">
+        <h2 class="panel-title">Настройки</h2>
+        <div class="settings-block">
+          <label for="connect-address">Адрес подключения</label>
+          <input id="connect-address" type="text" readonly>
+          <p class="settings-hint">Адрес сервера задаётся конфигом лаунчера.</p>
+        </div>
+      </div>
+
+      <footer class="play-bar">
+        <div class="play-bar-progress" id="play-progress" hidden>
+          <div class="play-bar-progress-fill" id="play-progress-fill"></div>
+          <span class="play-bar-progress-label" id="play-progress-label">Проверка файлов…</span>
+        </div>
+        <button class="btn btn--play" id="btn-play">
+          <span id="play-label">Играть</span>
+        </button>
+      </footer>
+
+    </main>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

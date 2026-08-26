@@ -1,0 +1,7 @@
+{
+  "serverName": "CheepRP",
+  "connectAddress": "cfx.re/join/cheeprp",
+  "discordUrl": "https://discord.gg/cheeprp",
+  "siteUrl": "https://cheeprp.example",
+  "requiredResourcesVersion": "1.4.2"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "cheeprp-launcher",
+  "version": "0.1.0",
+  "description": "Официальный лаунчер CheepRP — GTA 5 RP сервер на FiveM",
+  "main": "main.js",
+  "author": "CheepRP",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "rp.cheep.launcher",
+    "productName": "CheepRP Launcher",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "config.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "src/assets/icon.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "src/assets/logo.svg"
+    }
+  }
+}
