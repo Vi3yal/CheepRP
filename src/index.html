@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.steamstatic.com; style-src 'self' 'unsafe-inline';">
 <title>CheepRP Launcher</title>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -31,6 +31,8 @@
         <input id="username" name="username" type="text" placeholder="Как к вам обращаться?" autocomplete="off" required minlength="3">
         <button type="submit" class="btn btn--primary" id="login-submit">Войти</button>
         <button type="button" class="btn btn--ghost" id="login-guest">Продолжить как гость</button>
+        <div class="login-divider"><span>или</span></div>
+        <button type="button" class="btn btn--steam" id="login-steam">Войти через Steam</button>
         <p class="login-error" id="login-error" hidden></p>
       </form>
     </div>
@@ -63,7 +65,7 @@
 
       <header class="content-header">
         <div class="user-chip">
-          <span class="user-avatar" id="user-avatar">?</span>
+          <span class="user-avatar" id="user-avatar"><span id="user-avatar-letter">?</span></span>
           <span class="user-name" id="user-name">Гость</span>
         </div>
         <div class="status-chip" id="status-chip">

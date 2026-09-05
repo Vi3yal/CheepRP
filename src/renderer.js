@@ -7,6 +7,7 @@
   const loginError = document.getElementById('login-error');
   const loginSubmit = document.getElementById('login-submit');
   const loginGuest = document.getElementById('login-guest');
+  const loginSteam = document.getElementById('login-steam');
 
   const userAvatar = document.getElementById('user-avatar');
   const userName = document.getElementById('user-name');
@@ -42,7 +43,9 @@
 
   function enterApp(user) {
     userName.textContent = user.username;
-    userAvatar.textContent = user.username.slice(0, 1).toUpperCase();
+    userAvatar.innerHTML = user.avatarUrl
+      ? `<img src="${escapeHtml(user.avatarUrl)}" alt="">`
+      : `<span>${user.username.slice(0, 1).toUpperCase()}</span>`;
     screenLogin.hidden = true;
     screenMain.hidden = false;
     initMain();
@@ -74,6 +77,30 @@
     const guest = { username: `Гость${Math.floor(1000 + Math.random() * 9000)}` };
     saveSession(guest);
     enterApp(guest);
+  });
+
+  loginSteam.addEventListener('click', async () => {
+    loginError.hidden = true;
+    loginSteam.disabled = true;
+    loginGuest.disabled = true;
+    loginSubmit.disabled = true;
+    loginSteam.textContent = 'Ожидаем вход в Steam…';
+
+    const result = await window.cheeprp.loginSteam();
+
+    loginSteam.disabled = false;
+    loginGuest.disabled = false;
+    loginSubmit.disabled = false;
+    loginSteam.textContent = 'Войти через Steam';
+
+    if (!result.ok) {
+      loginError.textContent = result.error;
+      loginError.hidden = false;
+      return;
+    }
+
+    saveSession(result.user);
+    enterApp(result.user);
   });
 
   // ---------- Main screen ----------
